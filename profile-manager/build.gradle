@@ -26,6 +26,9 @@ dependencies {
     //Discover services.
     implementation 'io.grpc:grpc-services:1.62.2'
 
+    //Aerospike
+    implementation 'com.aerospike:aerospike-client-jdk21:8.1.1'
+
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
 
