@@ -1,0 +1,19 @@
+syntax = "proto3";
+package profile;
+
+option java_package = "com.hegde.profile.grpc";
+option java_multiple_files = true;
+
+service ProfileService {
+  rpc GetProfile (GetProfileRequest) returns (Profile);
+}
+
+message GetProfileRequest {
+  string user_id = 1;
+}
+
+message Profile {
+  string user_id = 1;
+  string email = 2;
+  string phone = 3;
+}
