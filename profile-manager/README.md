@@ -1,5 +1,5 @@
 # Profile Manager
-This is service manages, profiles of the users and their communication preferences.
+This service manages profiles of the users and their communication preferences.
 
 ## Testing
 1. Run Aerospike
@@ -10,12 +10,27 @@ This is service manages, profiles of the users and their communication preferenc
    ```commandline
    grpcurl -plaintext localhost:9090 list
    ```
-3GetProfile
+3. GetProfile
    ```commandline
    grpcurl -plaintext -d '{"user_id": "u123"}' \
    localhost:9090 profile.ProfileService/GetProfile
    ```
-### Useful commands
+### Quick Load Testing
+Install ghz.
+```commandline
+brew install ghz
+```
+Run this from `profile-manager` folder. 
+```commandline
+ghz --insecure \
+  --proto src/main/proto/profile.proto \
+  --call profile.ProfileService/GetProfile \
+  -d '{"user_id":"u123"}' \
+  -n 1000 -c 10 \
+  localhost:9090
+```
+
+## Useful commands
 1. Insert element into aerospike
    ```commandline
    docker run --rm -it aerospike/aerospike-tools\ aql -h host.docker.internal
